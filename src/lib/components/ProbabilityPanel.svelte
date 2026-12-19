@@ -24,7 +24,7 @@
 </script>
 
 <div class="panel calculator">
-  <h3>What’s the chance of exceeding a value?</h3>
+  <h2>What’s the chance of exceeding a value?</h2>
 
   <label for="{model.id}-x">Choose a {type}</label>
   <div class="slider-row">

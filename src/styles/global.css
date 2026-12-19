@@ -71,6 +71,8 @@ h1, h2, h3 {
 h1 { font-size: var(--font-size-6); }
 h2 { font-size: var(--font-size-5); margin-block: var(--size-6) var(--size-3); }
 h3 { font-size: var(--font-size-3); margin-block: var(--size-4) var(--size-2); }
+/* A panel's heading is a section of the page (h2), but looks smaller than a page section would. */
+.panel h2 { font-size: var(--font-size-3); margin-block: var(--size-4) var(--size-2); }
 
 p { max-inline-size: 70ch; }
 

@@ -23,7 +23,7 @@
 </script>
 
 <div class="panel calculator">
-  <h3>{isWave ? 'How high should we build a sea wall?' : `How extreme could the ${type} get?`}</h3>
+  <h2>{isWave ? 'How high should we build a sea wall?' : `How extreme could the ${type} get?`}</h2>
 
   <label for="{model.id}-r">Plan for an event that happens on average once every</label>
   <div class="slider-row">
