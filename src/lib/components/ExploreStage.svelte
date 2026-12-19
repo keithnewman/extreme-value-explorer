@@ -1,7 +1,7 @@
 <!-- Stage 1: summary statistics and plots of the data. -->
 <script lang="ts">
   import type { Data } from 'plotly.js';
-  import { dataColour } from '../chartTheme';
+  import { chartColours } from '../chartTheme';
   import type { Dataset } from '../data/Dataset';
   import { fmt } from '../format';
   import { app } from '../state.svelte';
@@ -26,12 +26,14 @@
     ['Largest value', fmt(summary.max, dp)],
   ]);
 
+  const c = $derived(chartColours());
+
   const traces: Data[] = $derived([
     {
       type: 'histogram',
       x: [...dataset.values],
       name: 'Histogram',
-      marker: { color: dataColour, line: { color: '#ffffff', width: 2 } },
+      marker: { color: c.data, line: { color: c.background, width: 2 } },
       hovertemplate: `%{x} ${app.units}: %{y} values<extra></extra>`,
     },
     {
@@ -42,15 +44,15 @@
       boxpoints: 'all',
       jitter: 0.4,
       pointpos: 0,
-      marker: { color: dataColour, size: 8, opacity: 0.6 },
-      line: { color: dataColour, width: 2 },
-      fillcolor: 'rgba(95, 107, 122, 0.15)',
+      marker: { color: c.data, size: 8, symbol: 'circle-open', line: { width: 1.5 } },
+      line: { color: c.data, width: 2 },
+      fillcolor: c.dataFill,
       hoverinfo: 'x',
     },
   ]);
 </script>
 
-<h2>Explore the data</h2>
+<h1 tabindex="-1">Explore the data</h1>
 <p class="prose">
   Before fitting any models, look at the data. Each value is the largest {app.dataType.toLowerCase()}
   recorded in one {app.timeframe}. Are most values bunched together? Are there any unusually large ones?
@@ -72,7 +74,7 @@
   </div>
 
   <div class="panel">
-    <h3>Histogram and box plot</h3>
+    <h2>Histogram and box plot</h2>
     <Plot
       data={traces}
       label="Histogram and box plot of the {dataset.n} values. The summary table gives the key numbers."
@@ -89,11 +91,11 @@
 
 <div class="columns values">
   <div class="panel">
-    <h3>The values, in the order they were recorded</h3>
+    <h2>The values, in the order they were recorded</h2>
     <p class="list">{dataset.values.map((v) => v.toFixed(dp)).join(", ")}</p>
   </div>
   <div class="panel">
-    <h3>The values, from smallest to largest</h3>
+    <h2>The values, from smallest to largest</h2>
     <p class="list">{dataset.sorted.map((v) => v.toFixed(dp)).join(", ")}</p>
   </div>
 </div>
@@ -111,7 +113,7 @@
     font-size: var(--font-size-1);
     max-inline-size: none;
   }
-  h3 {
+  h2 {
     margin-block-start: 0;
   }
 </style>

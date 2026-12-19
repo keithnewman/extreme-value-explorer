@@ -1,6 +1,6 @@
 <!-- Tabs for the five probability models in stage 3. -->
 <script lang="ts">
-  import { modelStyles } from '../chartTheme';
+  import { modelStyle } from '../chartTheme';
   import { app, hashFor, type PageId } from '../state.svelte';
 
   const tabs: { page: PageId; title: string }[] = [
@@ -17,7 +17,7 @@
     {#each tabs as tab (tab.page)}
       <li>
         <a href={hashFor(tab.page)} aria-current={app.page === tab.page ? 'page' : undefined}>
-          <span class="swatch" style:background={modelStyles[tab.page].colour}></span>
+          <span class="swatch" style:background={modelStyle(tab.page).colour}></span>
           {tab.title}
         </a>
       </li>
@@ -51,10 +51,13 @@
   a:hover {
     background: var(--surface);
   }
+  /* The current tab: a surface-coloured tab joined to the page, marked with a
+     bar along its top so it stands out without relying on the faint border. */
   a[aria-current] {
     background: var(--surface);
     border-color: var(--border);
     border-block-end: 2px solid var(--surface);
+    box-shadow: inset 0 4px 0 var(--brand);
   }
   .swatch {
     inline-size: 0.75rem;

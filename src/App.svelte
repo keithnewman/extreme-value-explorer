@@ -11,6 +11,7 @@
   import StageNav from './lib/components/StageNav.svelte';
   import StartPage from './lib/components/StartPage.svelte';
   import { app, pageTitle, syncWithAddressBar } from './lib/state.svelte';
+  import { theme } from './lib/theme.svelte';
 
   syncWithAddressBar();
 
@@ -25,12 +26,15 @@
   <div class="content">
     <p class="site-title">Extreme Value Explorer</p>
     <p class="tagline">How likely are extreme events?</p>
+    <button type="button" class="theme-toggle" aria-pressed={theme.dark} onclick={() => theme.toggle()}>
+      <span aria-hidden="true">{theme.dark ? '☾' : '☀'}</span> Dark mode
+    </button>
   </div>
 </header>
 
 <main class="content">
   {#if app.page === 'start' || !app.dataset}
-    <h1 class="visually-hidden">Choose some data</h1>
+    <h1 class="visually-hidden" tabindex="-1">Choose some data</h1>
     <StartPage />
   {:else}
     <div class="analysis-nav">
@@ -75,7 +79,8 @@
     padding-inline: var(--size-4);
   }
   .site-header {
-    background: var(--brand-strong);
+    --focus: white; /* the usual focus colour doesn't show on the header */
+    background: var(--header-bg);
     color: white;
     padding-block: var(--size-3);
   }
@@ -93,6 +98,21 @@
   .tagline {
     margin: 0;
     opacity: 0.85;
+  }
+  .theme-toggle {
+    margin-inline-start: auto;
+    align-self: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--size-3);
+    border: 2px solid white;
+    border-radius: var(--radius);
+    background: transparent;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+  .theme-toggle:hover {
+    background: rgb(255 255 255 / 0.15);
   }
   main {
     padding-block: var(--size-5) var(--size-8);

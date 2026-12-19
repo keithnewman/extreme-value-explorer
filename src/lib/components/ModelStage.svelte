@@ -5,11 +5,12 @@
 -->
 <script lang="ts">
   import type { Data, Layout } from 'plotly.js';
-  import { dataColour, modelStyles } from '../chartTheme';
+  import { chartColours, modelStyle } from '../chartTheme';
   import { fmt } from '../format';
   import { RelativeFrequency, type EVModel } from '../models';
   import { descriptions } from '../models/descriptions';
   import { fixed } from '../models/latex';
+  import { scrollRegion } from '../scrollRegion';
   import { app } from '../state.svelte';
   import Formula from './Formula.svelte';
   import Plot from './Plot.svelte';
@@ -22,7 +23,8 @@
   const description = $derived(descriptions[model.id]);
   const type = $derived(app.dataType.toLowerCase());
   const axisTitle = $derived(`${app.dataType} (${app.units})`);
-  const colour = $derived(isRF ? dataColour : modelStyles[model.id].colour);
+  const c = $derived(chartColours());
+  const colour = $derived(isRF ? c.data : modelStyle(model.id).colour);
 
   // The table's values set the range and step of the probability slider.
   const breaks = $derived(model.prettyBreaks());
@@ -39,6 +41,10 @@
   });
   let r = $state(100);
   let showSE = $state(false);
+  // Optionally overlay the relative frequency steps to compare with the model.
+  let showRF = $state(false);
+  const rf = $derived(app.relativeFrequency);
+  const canOverlay = $derived(!isRF && rf !== null);
 
   const ses = $derived(model.standardErrors);
   const table = $derived(model.table());
@@ -52,7 +58,7 @@
       x: curve.x,
       y: curve.y,
       name: model.name,
-      line: { color: colour, width: 2, shape: isRF ? 'hv' : 'spline', dash: isRF ? 'solid' : modelStyles[model.id].dash },
+      line: { color: colour, width: 2, shape: isRF ? 'hv' : 'spline', dash: isRF ? 'solid' : modelStyle(model.id).dash },
       hovertemplate: `Pr(X > %{x:.${dp}f} ${app.units}) = %{y:.4f}<extra></extra>`,
     },
     {
@@ -61,41 +67,55 @@
       x: [...model.data.values],
       y: model.data.values.map(() => 0),
       name: 'Observed values',
-      marker: { color: dataColour, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
+      marker: { color: c.data, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
       hovertemplate: `Observed: %{x} ${app.units}<extra></extra>`,
     },
+    ...(showRF && canOverlay && rf
+      ? [
+          {
+            type: 'scatter',
+            mode: 'lines',
+            x: rf.curve().x,
+            y: rf.curve().y,
+            name: 'Relative frequency',
+            line: { color: c.overlay, width: 2, shape: 'hv' },
+            hovertemplate: `Relative frequency: Pr(X > %{x:.${dp}f} ${app.units}) = %{y:.4f}<extra></extra>`,
+          } as Data,
+        ]
+      : []),
     {
       type: 'scatter',
       mode: 'markers',
       x: [x],
       y: [p],
       name: 'Your chosen value',
-      marker: { color: '#212529', size: 10, line: { color: '#ffffff', width: 2 } },
+      marker: { color: c.ink, size: 10, line: { color: c.background, width: 2 } },
       hovertemplate: `Your value: Pr(X > %{x:.${dp}f}) = %{y:.4f}<extra></extra>`,
     },
   ]);
 
   const layout: Partial<Layout> = $derived({
-    showlegend: false,
+    showlegend: showRF && canOverlay,
+    legend: { orientation: 'h', y: -0.2 },
     hovermode: 'closest',
     xaxis: { title: { text: axisTitle } },
     yaxis: { title: { text: 'Probability of exceeding' }, range: [-0.03, 1.03] },
     // A dashed line from the axis up to the chosen value
     shapes: [
-      { type: 'line', x0: x, x1: x, y0: 0, y1: p, line: { color: '#212529', width: 1, dash: 'dot' } },
+      { type: 'line', x0: x, x1: x, y0: 0, y1: p, line: { color: c.ink, width: 1, dash: 'dot' } },
     ],
   });
 </script>
 
-<h2>{model.name}{isRF ? '' : ' model'}</h2>
+<h1 tabindex="-1">{model.name}{isRF ? '' : ' model'}</h1>
 <p class="prose">{description.summary}</p>
 
 {#if model.fitError}
-  <p class="message warning">{model.fitError}</p>
+  <p class="message warning"><strong>Warning:</strong> {model.fitError}</p>
 {:else}
   <div class="stack">
     <section class="panel">
-      <h3>How the probability is calculated</h3>
+      <h2>How the probability is calculated</h2>
       <p>The probability of a {type} greater than a value <Formula tex="x" /> in one {app.timeframe} is</p>
       <Formula display tex={model.formulaLatex} />
       <p>where</p>
@@ -109,7 +129,7 @@
       </ul>
 
       {#if model.parameters.length > 0}
-        <h3>The best-fitting values for your data</h3>
+        <h2>The best-fitting values for your data</h2>
         <p>
           The computer has found the parameter values that make your data most likely (the
           <em>maximum likelihood estimates</em>):
@@ -138,7 +158,7 @@
         </label>
         {#if !model.converged}
           <p class="message warning">
-            The fitting method didn’t fully settle on an answer for this data, so treat these results with
+            <strong>Warning:</strong> the fitting method didn’t fully settle on an answer for this data, so treat these results with
             caution.
           </p>
         {/if}
@@ -149,8 +169,8 @@
 
     <div class="columns wide-right">
       <section class="panel">
-        <h3>Table of probabilities</h3>
-        <div class="table-scroll">
+        <h2>Table of probabilities</h2>
+        <div class="table-scroll" {@attach scrollRegion('Table of probabilities')}>
           <table class="numbers">
             <thead>
               <tr>
@@ -173,11 +193,17 @@
       </section>
 
       <section class="panel">
-        <h3>Plot of probabilities</h3>
+        <h2>Plot of probabilities</h2>
         <p class="muted">
           The line shows the probability of exceeding each {type}. Ticks along the bottom mark the observed
           values, and the dot is the value chosen in the calculator below.
         </p>
+        {#if canOverlay}
+          <label class="checkbox">
+            <input type="checkbox" bind:checked={showRF} />
+            Overlay the relative frequency for comparison
+          </label>
+        {/if}
         <Plot
           data={traces}
           {layout}

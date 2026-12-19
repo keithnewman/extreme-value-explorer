@@ -1,11 +1,12 @@
 <!-- Stage 4: every model's probabilities and return levels side by side. -->
 <script lang="ts">
   import type { Data } from 'plotly.js';
-  import { dataColour, modelStyles } from '../chartTheme';
+  import { chartColours, modelStyle } from '../chartTheme';
   import { plural } from '../data/options';
   import { fmt } from '../format';
   import type { EVModel, RelativeFrequency } from '../models';
   import { fixed } from '../models/latex';
+  import { scrollRegion } from '../scrollRegion';
   import { app } from '../state.svelte';
   import Formula from './Formula.svelte';
   import Plot from './Plot.svelte';
@@ -23,6 +24,8 @@
   const dp = $derived(Math.max(0, -Math.floor(Math.log10((breaks[1] - breaks[0]) / 10) + 1e-9)));
   const hover = $derived(`Pr(X > %{x:.${dp}f} ${app.units}) = %{y:.4f}`);
 
+  const c = $derived(chartColours());
+
   const traces: Data[] = $derived([
     ...fitted.map(
       (m): Data => ({
@@ -31,7 +34,7 @@
         x: m.curve().x,
         y: m.curve().y,
         name: m.name,
-        line: { color: modelStyles[m.id].colour, dash: modelStyles[m.id].dash, width: 2, shape: 'spline' },
+        line: { color: modelStyle(m.id).colour, dash: modelStyle(m.id).dash, width: 2, shape: 'spline' },
         hovertemplate: `${hover}<extra>${m.name}</extra>`,
       }),
     ),
@@ -41,7 +44,7 @@
       x: relativeFrequency.curve().x,
       y: relativeFrequency.curve().y,
       name: 'Relative frequency',
-      line: { color: dataColour, width: 2, shape: 'hv' },
+      line: { color: c.data, width: 2, shape: 'hv' },
       hovertemplate: `${hover}<extra>Relative frequency</extra>`,
     },
     {
@@ -50,13 +53,13 @@
       x: [...relativeFrequency.data.values],
       y: relativeFrequency.data.values.map(() => 0),
       name: 'Observed values',
-      marker: { color: dataColour, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
+      marker: { color: c.data, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
       hovertemplate: `Observed: %{x} ${app.units}<extra></extra>`,
     },
   ]);
 </script>
 
-<h2>Compare the models</h2>
+<h1 tabindex="-1">Compare the models</h1>
 <p class="prose">
   Which model describes your data best? A good model’s line stays close to the grey relative frequency
   steps, especially for the largest values, which matter most for extreme events.
@@ -64,13 +67,13 @@
 
 {#if unfitted.length > 0}
   <p class="message warning">
-    Not shown: {unfitted.map((m) => `${m.name} (${m.fitError})`).join(' ')}
+    <strong>Warning:</strong> these models couldn’t be fitted, so aren’t shown: {unfitted.map((m) => `${m.name} (${m.fitError})`).join(' ')}
   </p>
 {/if}
 
 <div class="stack">
   <section class="panel">
-    <h3>Plot of probabilities</h3>
+    <h2>Plot of probabilities</h2>
     <Plot
       data={traces}
       height={480}
@@ -84,8 +87,8 @@
   </section>
 
   <section class="panel">
-    <h3>Table of probabilities</h3>
-    <div class="table-scroll">
+    <h2>Table of probabilities</h2>
+    <div class="table-scroll" {@attach scrollRegion('Table of probabilities')}>
       <table class="numbers">
         <caption>Probability of a {type} greater than <Formula tex="x" /> in any one {app.timeframe}</caption>
         <thead>
@@ -113,12 +116,12 @@
   </section>
 
   <section class="panel">
-    <h3>Return levels</h3>
+    <h2>Return levels</h2>
     <p class="prose">
       Different models can give very different answers to “how big is a once in 100 {periods} event?”,
       especially for rare events. This is why choosing a good model matters.
     </p>
-    <div class="table-scroll">
+    <div class="table-scroll" {@attach scrollRegion('Return levels')}>
       <table class="numbers">
         <caption>The {type} ({app.units}) expected to be exceeded once every …</caption>
         <thead>

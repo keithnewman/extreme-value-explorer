@@ -23,11 +23,19 @@
 </script>
 
 <div class="panel calculator">
-  <h3>{isWave ? 'How high should we build a sea wall?' : `How extreme could the ${type} get?`}</h3>
+  <h2>{isWave ? 'How high should we build a sea wall?' : `How extreme could the ${type} get?`}</h2>
 
   <label for="{model.id}-r">Plan for an event that happens on average once every</label>
   <div class="slider-row">
-    <input id="{model.id}-r" type="range" min="2" max="1000" step="1" bind:value={r} />
+    <input
+      id="{model.id}-r"
+      type="range"
+      min="2"
+      max="1000"
+      step="1"
+      bind:value={r}
+      aria-valuetext="once every {period} {periods}"
+    />
     <input type="number" min="2" max="100000" step="1" bind:value={r} aria-label="Number of {periods}" />
     <span>{periods}</span>
   </div>
@@ -62,7 +70,8 @@
     {/if}
   {/if}
 
-  <p class="conclusion">
+  <!-- Announced when it changes, so screen reader users hear the answer as they move the slider. -->
+  <p class="conclusion" aria-live="polite">
     {#if isWave}
       So a sea wall would need to be at least {fmt(level, 2)}
       {app.units} high to hold back the highest wave expected once every {period}
@@ -76,7 +85,7 @@
 
   {#if isRF && period > model.data.n}
     <p class="message warning">
-      We only have {model.data.n}
+      <strong>Warning:</strong> we only have {model.data.n}
       {periods} of data, so relative frequency can’t estimate anything rarer than once every {model.data.n}
       {periods}: it just gives the largest value seen so far. Probability models can go further.
     </p>
@@ -94,10 +103,6 @@
     gap: var(--size-3);
   }
   input[type='number'] {
-    font: inherit;
-    padding: var(--size-2);
-    border: 1px solid var(--gray-5);
-    border-radius: var(--radius);
     inline-size: 100%;
   }
   .checkbox {
