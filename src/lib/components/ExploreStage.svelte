@@ -44,7 +44,7 @@
       boxpoints: 'all',
       jitter: 0.4,
       pointpos: 0,
-      marker: { color: c.data, size: 8, opacity: 0.6 },
+      marker: { color: c.data, size: 8, symbol: 'circle-open', line: { width: 1.5 } },
       line: { color: c.data, width: 2 },
       fillcolor: c.dataFill,
       hoverinfo: 'x',
