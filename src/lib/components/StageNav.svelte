@@ -40,7 +40,7 @@
     gap: var(--size-2);
     block-size: 100%;
     padding: var(--size-2) var(--size-3);
-    border: 2px solid var(--border);
+    border: 2px solid var(--control-border);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--text);
@@ -48,12 +48,12 @@
     text-decoration: none;
   }
   a:hover {
-    border-color: var(--blue-4);
+    border-color: var(--brand-hover);
   }
   a[aria-current] {
     border-color: var(--brand);
     background: var(--brand);
-    color: white;
+    color: var(--on-brand);
   }
   .number {
     display: inline-grid;
@@ -66,6 +66,6 @@
     color: var(--brand);
   }
   a[aria-current] .number {
-    background: white;
+    background: var(--on-brand);
   }
 </style>

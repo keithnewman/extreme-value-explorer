@@ -21,7 +21,7 @@
     flex-direction: column;
     gap: var(--size-1);
     padding: var(--size-3) var(--size-4);
-    border: 2px solid var(--border);
+    border: 2px solid var(--control-border);
     border-radius: var(--radius-3);
     background: var(--surface);
     color: var(--text);
@@ -31,7 +31,7 @@
     box-shadow: var(--shadow-1);
   }
   .card:hover {
-    border-color: var(--blue-4);
+    border-color: var(--brand-hover);
   }
   .card.selected {
     border-color: var(--brand);

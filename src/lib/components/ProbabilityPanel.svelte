@@ -62,10 +62,6 @@
     gap: var(--size-3);
   }
   input[type='number'] {
-    font: inherit;
-    padding: var(--size-2);
-    border: 1px solid var(--gray-5);
-    border-radius: var(--radius);
     inline-size: 100%;
   }
   /* The result of the calculation, highlighted */

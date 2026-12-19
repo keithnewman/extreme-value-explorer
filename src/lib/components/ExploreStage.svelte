@@ -1,7 +1,7 @@
 <!-- Stage 1: summary statistics and plots of the data. -->
 <script lang="ts">
   import type { Data } from 'plotly.js';
-  import { dataColour } from '../chartTheme';
+  import { chartColours } from '../chartTheme';
   import type { Dataset } from '../data/Dataset';
   import { fmt } from '../format';
   import { app } from '../state.svelte';
@@ -26,12 +26,14 @@
     ['Largest value', fmt(summary.max, dp)],
   ]);
 
+  const c = $derived(chartColours());
+
   const traces: Data[] = $derived([
     {
       type: 'histogram',
       x: [...dataset.values],
       name: 'Histogram',
-      marker: { color: dataColour, line: { color: '#ffffff', width: 2 } },
+      marker: { color: c.data, line: { color: c.background, width: 2 } },
       hovertemplate: `%{x} ${app.units}: %{y} values<extra></extra>`,
     },
     {
@@ -42,9 +44,9 @@
       boxpoints: 'all',
       jitter: 0.4,
       pointpos: 0,
-      marker: { color: dataColour, size: 8, opacity: 0.6 },
-      line: { color: dataColour, width: 2 },
-      fillcolor: 'rgba(95, 107, 122, 0.15)',
+      marker: { color: c.data, size: 8, opacity: 0.6 },
+      line: { color: c.data, width: 2 },
+      fillcolor: c.dataFill,
       hoverinfo: 'x',
     },
   ]);

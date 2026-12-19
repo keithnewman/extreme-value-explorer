@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
   import type { Data, Layout } from 'plotly.js';
-  import { dataColour, modelStyles, overlayColour } from '../chartTheme';
+  import { chartColours, modelStyle } from '../chartTheme';
   import { fmt } from '../format';
   import { RelativeFrequency, type EVModel } from '../models';
   import { descriptions } from '../models/descriptions';
@@ -22,7 +22,8 @@
   const description = $derived(descriptions[model.id]);
   const type = $derived(app.dataType.toLowerCase());
   const axisTitle = $derived(`${app.dataType} (${app.units})`);
-  const colour = $derived(isRF ? dataColour : modelStyles[model.id].colour);
+  const c = $derived(chartColours());
+  const colour = $derived(isRF ? c.data : modelStyle(model.id).colour);
 
   // The table's values set the range and step of the probability slider.
   const breaks = $derived(model.prettyBreaks());
@@ -56,7 +57,7 @@
       x: curve.x,
       y: curve.y,
       name: model.name,
-      line: { color: colour, width: 2, shape: isRF ? 'hv' : 'spline', dash: isRF ? 'solid' : modelStyles[model.id].dash },
+      line: { color: colour, width: 2, shape: isRF ? 'hv' : 'spline', dash: isRF ? 'solid' : modelStyle(model.id).dash },
       hovertemplate: `Pr(X > %{x:.${dp}f} ${app.units}) = %{y:.4f}<extra></extra>`,
     },
     {
@@ -65,7 +66,7 @@
       x: [...model.data.values],
       y: model.data.values.map(() => 0),
       name: 'Observed values',
-      marker: { color: dataColour, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
+      marker: { color: c.data, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
       hovertemplate: `Observed: %{x} ${app.units}<extra></extra>`,
     },
     ...(showRF && canOverlay && rf
@@ -76,7 +77,7 @@
             x: rf.curve().x,
             y: rf.curve().y,
             name: 'Relative frequency',
-            line: { color: overlayColour, width: 2, shape: 'hv' },
+            line: { color: c.overlay, width: 2, shape: 'hv' },
             hovertemplate: `Relative frequency: Pr(X > %{x:.${dp}f} ${app.units}) = %{y:.4f}<extra></extra>`,
           } as Data,
         ]
@@ -87,7 +88,7 @@
       x: [x],
       y: [p],
       name: 'Your chosen value',
-      marker: { color: '#212529', size: 10, line: { color: '#ffffff', width: 2 } },
+      marker: { color: c.ink, size: 10, line: { color: c.background, width: 2 } },
       hovertemplate: `Your value: Pr(X > %{x:.${dp}f}) = %{y:.4f}<extra></extra>`,
     },
   ]);
@@ -100,7 +101,7 @@
     yaxis: { title: { text: 'Probability of exceeding' }, range: [-0.03, 1.03] },
     // A dashed line from the axis up to the chosen value
     shapes: [
-      { type: 'line', x0: x, x1: x, y0: 0, y1: p, line: { color: '#212529', width: 1, dash: 'dot' } },
+      { type: 'line', x0: x, x1: x, y0: 0, y1: p, line: { color: c.ink, width: 1, dash: 'dot' } },
     ],
   });
 </script>

@@ -111,7 +111,7 @@
     margin-inline-end: var(--size-2);
     border-radius: var(--radius-round);
     background: var(--brand);
-    color: white;
+    color: var(--on-brand);
     font-size: 0.8em;
   }
   .chosen {

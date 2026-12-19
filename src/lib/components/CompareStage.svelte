@@ -1,7 +1,7 @@
 <!-- Stage 4: every model's probabilities and return levels side by side. -->
 <script lang="ts">
   import type { Data } from 'plotly.js';
-  import { dataColour, modelStyles } from '../chartTheme';
+  import { chartColours, modelStyle } from '../chartTheme';
   import { plural } from '../data/options';
   import { fmt } from '../format';
   import type { EVModel, RelativeFrequency } from '../models';
@@ -23,6 +23,8 @@
   const dp = $derived(Math.max(0, -Math.floor(Math.log10((breaks[1] - breaks[0]) / 10) + 1e-9)));
   const hover = $derived(`Pr(X > %{x:.${dp}f} ${app.units}) = %{y:.4f}`);
 
+  const c = $derived(chartColours());
+
   const traces: Data[] = $derived([
     ...fitted.map(
       (m): Data => ({
@@ -31,7 +33,7 @@
         x: m.curve().x,
         y: m.curve().y,
         name: m.name,
-        line: { color: modelStyles[m.id].colour, dash: modelStyles[m.id].dash, width: 2, shape: 'spline' },
+        line: { color: modelStyle(m.id).colour, dash: modelStyle(m.id).dash, width: 2, shape: 'spline' },
         hovertemplate: `${hover}<extra>${m.name}</extra>`,
       }),
     ),
@@ -41,7 +43,7 @@
       x: relativeFrequency.curve().x,
       y: relativeFrequency.curve().y,
       name: 'Relative frequency',
-      line: { color: dataColour, width: 2, shape: 'hv' },
+      line: { color: c.data, width: 2, shape: 'hv' },
       hovertemplate: `${hover}<extra>Relative frequency</extra>`,
     },
     {
@@ -50,7 +52,7 @@
       x: [...relativeFrequency.data.values],
       y: relativeFrequency.data.values.map(() => 0),
       name: 'Observed values',
-      marker: { color: dataColour, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
+      marker: { color: c.data, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
       hovertemplate: `Observed: %{x} ${app.units}<extra></extra>`,
     },
   ]);
