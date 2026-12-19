@@ -32,11 +32,15 @@ export function scrollRegion(label: string): Attachment<HTMLElement> {
     resizes.observe(element);
     const mutations = new MutationObserver(update);
     mutations.observe(element, { childList: true, subtree: true, characterData: true });
+    // A web font arriving (e.g. KaTeX's maths fonts) can widen the content
+    // without changing the box's size or its DOM, so check again then too.
+    document.fonts.addEventListener('loadingdone', update);
     update();
 
     return () => {
       resizes.disconnect();
       mutations.disconnect();
+      document.fonts.removeEventListener('loadingdone', update);
     };
   };
 }

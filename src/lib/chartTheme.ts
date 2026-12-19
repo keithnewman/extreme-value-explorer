@@ -36,7 +36,7 @@ const light: ChartPalette = {
   ink: '#212529',
   background: '#ffffff',
   grid: '#e9ecef',
-  axis: '#adb5bd',
+  axis: '#868e96', // 3.3:1
   data: '#5f6b7a', // 5.4:1 on white
   dataFill: 'rgba(95, 107, 122, 0.15)',
   overlay: '#8a929d', // 3.1:1 on white
@@ -65,6 +65,9 @@ const dark: ChartPalette = {
     gamma: '#f783ac', // 6.5:1
   },
 };
+
+/** Both palettes, for checking their contrast in the tests. */
+export const chartPalettes = { light, dark };
 
 /** The chart colours for the current light or dark mode. */
 export function chartColours(): ChartPalette {
