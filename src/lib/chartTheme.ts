@@ -4,17 +4,21 @@
  * Observed data is always grey; each model keeps the same colour (and line
  * style, so lines can be told apart without colour) on every page. The model
  * colours are a colour-blind-checked categorical palette, used in this order.
+ * Every line colour has at least 3:1 contrast against the white chart background
+ * (WCAG 1.4.11).
  */
 import type { Config, Dash, Layout } from 'plotly.js';
 
 export const dataColour = '#5f6b7a';
+/** A lighter grey for the relative frequency overlay (3.1:1 on white). */
+export const overlayColour = '#8a929d';
 
 export const modelStyles: Record<string, { colour: string; dash: Dash }> = {
   gumbel: { colour: '#257de0', dash: 'solid' },
-  gev: { colour: '#f47230', dash: 'dash' },
-  normal: { colour: '#00b894', dash: 'dot' },
-  exponential: { colour: '#f2a600', dash: 'dashdot' },
-  gamma: { colour: '#ee7fac', dash: 'longdash' },
+  gev: { colour: '#e0560f', dash: 'dash' },
+  normal: { colour: '#009473', dash: 'dot' },
+  exponential: { colour: '#b07a00', dash: 'dashdot' },
+  gamma: { colour: '#db5c93', dash: 'longdash' },
 };
 
 const axis = {

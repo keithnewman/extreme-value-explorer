@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
   import type { Data, Layout } from 'plotly.js';
-  import { dataColour, modelStyles } from '../chartTheme';
+  import { dataColour, modelStyles, overlayColour } from '../chartTheme';
   import { fmt } from '../format';
   import { RelativeFrequency, type EVModel } from '../models';
   import { descriptions } from '../models/descriptions';
@@ -39,6 +39,10 @@
   });
   let r = $state(100);
   let showSE = $state(false);
+  // Optionally overlay the relative frequency steps to compare with the model.
+  let showRF = $state(false);
+  const rf = $derived(app.relativeFrequency);
+  const canOverlay = $derived(!isRF && rf !== null);
 
   const ses = $derived(model.standardErrors);
   const table = $derived(model.table());
@@ -64,6 +68,19 @@
       marker: { color: dataColour, symbol: 'line-ns-open', size: 14, line: { width: 2 } },
       hovertemplate: `Observed: %{x} ${app.units}<extra></extra>`,
     },
+    ...(showRF && canOverlay && rf
+      ? [
+          {
+            type: 'scatter',
+            mode: 'lines',
+            x: rf.curve().x,
+            y: rf.curve().y,
+            name: 'Relative frequency',
+            line: { color: overlayColour, width: 2, shape: 'hv' },
+            hovertemplate: `Relative frequency: Pr(X > %{x:.${dp}f} ${app.units}) = %{y:.4f}<extra></extra>`,
+          } as Data,
+        ]
+      : []),
     {
       type: 'scatter',
       mode: 'markers',
@@ -76,7 +93,8 @@
   ]);
 
   const layout: Partial<Layout> = $derived({
-    showlegend: false,
+    showlegend: showRF && canOverlay,
+    legend: { orientation: 'h', y: -0.2 },
     hovermode: 'closest',
     xaxis: { title: { text: axisTitle } },
     yaxis: { title: { text: 'Probability of exceeding' }, range: [-0.03, 1.03] },
@@ -178,6 +196,12 @@
           The line shows the probability of exceeding each {type}. Ticks along the bottom mark the observed
           values, and the dot is the value chosen in the calculator below.
         </p>
+        {#if canOverlay}
+          <label class="checkbox">
+            <input type="checkbox" bind:checked={showRF} />
+            Overlay the relative frequency for comparison
+          </label>
+        {/if}
         <Plot
           data={traces}
           {layout}
