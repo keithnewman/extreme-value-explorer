@@ -52,7 +52,7 @@
   ]);
 </script>
 
-<h2>Explore the data</h2>
+<h1>Explore the data</h1>
 <p class="prose">
   Before fitting any models, look at the data. Each value is the largest {app.dataType.toLowerCase()}
   recorded in one {app.timeframe}. Are most values bunched together? Are there any unusually large ones?
@@ -74,7 +74,7 @@
   </div>
 
   <div class="panel">
-    <h3>Histogram and box plot</h3>
+    <h2>Histogram and box plot</h2>
     <Plot
       data={traces}
       label="Histogram and box plot of the {dataset.n} values. The summary table gives the key numbers."
@@ -91,11 +91,11 @@
 
 <div class="columns values">
   <div class="panel">
-    <h3>The values, in the order they were recorded</h3>
+    <h2>The values, in the order they were recorded</h2>
     <p class="list">{dataset.values.map((v) => v.toFixed(dp)).join(", ")}</p>
   </div>
   <div class="panel">
-    <h3>The values, from smallest to largest</h3>
+    <h2>The values, from smallest to largest</h2>
     <p class="list">{dataset.sorted.map((v) => v.toFixed(dp)).join(", ")}</p>
   </div>
 </div>
@@ -113,7 +113,7 @@
     font-size: var(--font-size-1);
     max-inline-size: none;
   }
-  h3 {
+  h2 {
     margin-block-start: 0;
   }
 </style>

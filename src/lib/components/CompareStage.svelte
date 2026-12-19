@@ -58,7 +58,7 @@
   ]);
 </script>
 
-<h2>Compare the models</h2>
+<h1>Compare the models</h1>
 <p class="prose">
   Which model describes your data best? A good model’s line stays close to the grey relative frequency
   steps, especially for the largest values, which matter most for extreme events.
@@ -72,7 +72,7 @@
 
 <div class="stack">
   <section class="panel">
-    <h3>Plot of probabilities</h3>
+    <h2>Plot of probabilities</h2>
     <Plot
       data={traces}
       height={480}
@@ -86,7 +86,7 @@
   </section>
 
   <section class="panel">
-    <h3>Table of probabilities</h3>
+    <h2>Table of probabilities</h2>
     <div class="table-scroll">
       <table class="numbers">
         <caption>Probability of a {type} greater than <Formula tex="x" /> in any one {app.timeframe}</caption>
@@ -115,7 +115,7 @@
   </section>
 
   <section class="panel">
-    <h3>Return levels</h3>
+    <h2>Return levels</h2>
     <p class="prose">
       Different models can give very different answers to “how big is a once in 100 {periods} event?”,
       especially for rare events. This is why choosing a good model matters.

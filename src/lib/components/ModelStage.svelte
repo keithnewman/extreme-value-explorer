@@ -106,7 +106,7 @@
   });
 </script>
 
-<h2>{model.name}{isRF ? '' : ' model'}</h2>
+<h1>{model.name}{isRF ? '' : ' model'}</h1>
 <p class="prose">{description.summary}</p>
 
 {#if model.fitError}
@@ -114,7 +114,7 @@
 {:else}
   <div class="stack">
     <section class="panel">
-      <h3>How the probability is calculated</h3>
+      <h2>How the probability is calculated</h2>
       <p>The probability of a {type} greater than a value <Formula tex="x" /> in one {app.timeframe} is</p>
       <Formula display tex={model.formulaLatex} />
       <p>where</p>
@@ -128,7 +128,7 @@
       </ul>
 
       {#if model.parameters.length > 0}
-        <h3>The best-fitting values for your data</h3>
+        <h2>The best-fitting values for your data</h2>
         <p>
           The computer has found the parameter values that make your data most likely (the
           <em>maximum likelihood estimates</em>):
@@ -168,7 +168,7 @@
 
     <div class="columns wide-right">
       <section class="panel">
-        <h3>Table of probabilities</h3>
+        <h2>Table of probabilities</h2>
         <div class="table-scroll">
           <table class="numbers">
             <thead>
@@ -192,7 +192,7 @@
       </section>
 
       <section class="panel">
-        <h3>Plot of probabilities</h3>
+        <h2>Plot of probabilities</h2>
         <p class="muted">
           The line shows the probability of exceeding each {type}. Ticks along the bottom mark the observed
           values, and the dot is the value chosen in the calculator below.
