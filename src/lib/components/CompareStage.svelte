@@ -6,6 +6,7 @@
   import { fmt } from '../format';
   import type { EVModel, RelativeFrequency } from '../models';
   import { fixed } from '../models/latex';
+  import { scrollRegion } from '../scrollRegion';
   import { app } from '../state.svelte';
   import Formula from './Formula.svelte';
   import Plot from './Plot.svelte';
@@ -87,7 +88,7 @@
 
   <section class="panel">
     <h2>Table of probabilities</h2>
-    <div class="table-scroll">
+    <div class="table-scroll" {@attach scrollRegion('Table of probabilities')}>
       <table class="numbers">
         <caption>Probability of a {type} greater than <Formula tex="x" /> in any one {app.timeframe}</caption>
         <thead>
@@ -120,7 +121,7 @@
       Different models can give very different answers to “how big is a once in 100 {periods} event?”,
       especially for rare events. This is why choosing a good model matters.
     </p>
-    <div class="table-scroll">
+    <div class="table-scroll" {@attach scrollRegion('Return levels')}>
       <table class="numbers">
         <caption>The {type} ({app.units}) expected to be exceeded once every …</caption>
         <thead>

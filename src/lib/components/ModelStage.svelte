@@ -10,6 +10,7 @@
   import { RelativeFrequency, type EVModel } from '../models';
   import { descriptions } from '../models/descriptions';
   import { fixed } from '../models/latex';
+  import { scrollRegion } from '../scrollRegion';
   import { app } from '../state.svelte';
   import Formula from './Formula.svelte';
   import Plot from './Plot.svelte';
@@ -169,7 +170,7 @@
     <div class="columns wide-right">
       <section class="panel">
         <h2>Table of probabilities</h2>
-        <div class="table-scroll">
+        <div class="table-scroll" {@attach scrollRegion('Table of probabilities')}>
           <table class="numbers">
             <thead>
               <tr>

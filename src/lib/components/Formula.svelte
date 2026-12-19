@@ -1,6 +1,7 @@
 <!-- A LaTeX formula, rendered with KaTeX. (Not called "Math", which would hide JavaScript's Math object.) -->
 <script lang="ts">
   import katex from 'katex';
+  import { scrollRegion } from '../scrollRegion';
 
   let { tex, display = false }: { tex: string; display?: boolean } = $props();
 
@@ -10,7 +11,7 @@
 </script>
 
 {#if display}
-  <div class="display">{@html html}</div>
+  <div class="display" {@attach scrollRegion('Formula (scrolls sideways)')}>{@html html}</div>
 {:else}
   <span>{@html html}</span>
 {/if}
