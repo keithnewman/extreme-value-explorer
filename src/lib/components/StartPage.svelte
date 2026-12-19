@@ -76,7 +76,7 @@
     {#if waitingForData}
       <p>Type in or upload your data in step 1 to continue.</p>
     {:else if app.dataError}
-      <p class="message error">{app.dataError}</p>
+      <p class="message error"><strong>Error:</strong> {app.dataError}</p>
     {:else if app.dataset}
       <p>
         Ready: <strong>{app.dataset.n} values</strong>, from {fmt(app.dataset.min, 2)} to
@@ -86,6 +86,7 @@
     {/if}
     {#if app.dropped > 0}
       <p class="message warning">
+        <strong>Warning:</strong>
         {app.dropped}
         {app.dropped === 1 ? 'entry wasn’t a number and has' : 'entries weren’t numbers and have'} been
         left out.

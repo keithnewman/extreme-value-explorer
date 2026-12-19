@@ -85,7 +85,7 @@
 
   {#if isRF && period > model.data.n}
     <p class="message warning">
-      We only have {model.data.n}
+      <strong>Warning:</strong> we only have {model.data.n}
       {periods} of data, so relative frequency can’t estimate anything rarer than once every {model.data.n}
       {periods}: it just gives the largest value seen so far. Probability models can go further.
     </p>

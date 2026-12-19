@@ -67,7 +67,7 @@
 
 {#if unfitted.length > 0}
   <p class="message warning">
-    Not shown: {unfitted.map((m) => `${m.name} (${m.fitError})`).join(' ')}
+    <strong>Warning:</strong> these models couldn’t be fitted, so aren’t shown: {unfitted.map((m) => `${m.name} (${m.fitError})`).join(' ')}
   </p>
 {/if}
 

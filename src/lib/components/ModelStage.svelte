@@ -111,7 +111,7 @@
 <p class="prose">{description.summary}</p>
 
 {#if model.fitError}
-  <p class="message warning">{model.fitError}</p>
+  <p class="message warning"><strong>Warning:</strong> {model.fitError}</p>
 {:else}
   <div class="stack">
     <section class="panel">
@@ -158,7 +158,7 @@
         </label>
         {#if !model.converged}
           <p class="message warning">
-            The fitting method didn’t fully settle on an answer for this data, so treat these results with
+            <strong>Warning:</strong> the fitting method didn’t fully settle on an answer for this data, so treat these results with
             caution.
           </p>
         {/if}
