@@ -126,7 +126,12 @@ export function syncWithAddressBar() {
     const hash = hashFor(app.page);
     const newPage = app.page !== lastPage;
     lastPage = app.page;
-    if (newPage) window.scrollTo({ top: 0 });
+    if (newPage) {
+      window.scrollTo({ top: 0 });
+      // Move focus to the new page's heading so screen readers announce it.
+      // (preventScroll: the scrollTo above has already dealt with scrolling.)
+      document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+    }
     if (window.location.hash === hash) return;
     // A new page gets a history entry (so Back works); a new dataset on the same page doesn't.
     if (newPage) history.pushState(null, '', hash);

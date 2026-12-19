@@ -58,7 +58,7 @@
   ]);
 </script>
 
-<h1>Compare the models</h1>
+<h1 tabindex="-1">Compare the models</h1>
 <p class="prose">
   Which model describes your data best? A good model’s line stays close to the grey relative frequency
   steps, especially for the largest values, which matter most for extreme events.

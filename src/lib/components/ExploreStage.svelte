@@ -52,7 +52,7 @@
   ]);
 </script>
 
-<h1>Explore the data</h1>
+<h1 tabindex="-1">Explore the data</h1>
 <p class="prose">
   Before fitting any models, look at the data. Each value is the largest {app.dataType.toLowerCase()}
   recorded in one {app.timeframe}. Are most values bunched together? Are there any unusually large ones?

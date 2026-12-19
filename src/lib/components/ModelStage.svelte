@@ -106,7 +106,7 @@
   });
 </script>
 
-<h1>{model.name}{isRF ? '' : ' model'}</h1>
+<h1 tabindex="-1">{model.name}{isRF ? '' : ' model'}</h1>
 <p class="prose">{description.summary}</p>
 
 {#if model.fitError}

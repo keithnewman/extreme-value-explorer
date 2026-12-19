@@ -34,7 +34,7 @@
 
 <main class="content">
   {#if app.page === 'start' || !app.dataset}
-    <h1 class="visually-hidden">Choose some data</h1>
+    <h1 class="visually-hidden" tabindex="-1">Choose some data</h1>
     <StartPage />
   {:else}
     <div class="analysis-nav">
