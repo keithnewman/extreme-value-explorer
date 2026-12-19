@@ -13,7 +13,7 @@ export function sig(value: number, digits = 4): string {
 /** "about a 1 in 25 chance" for a probability of 0.04. */
 export function oneIn(p: number): string {
   if (p >= 1) return 'certain to happen';
-  if (p <= 0) return 'impossible, according to this model';
+  if (p <= 0) return ' considered "impossible" according to this model, since it has never been witnessed before.';
   if (p < 1e-6) return 'less than a 1 in a million chance';
   const n = 1 / p;
   const shown = n < 10 ? fmt(n, 1) : Number(n.toPrecision(2)).toLocaleString('en-GB');
