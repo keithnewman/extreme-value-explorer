@@ -1,0 +1,37 @@
+/*
+ * Three reusable layout patterns, built with CSS Grid.
+ */
+
+/* Two panels side by side (e.g. a table beside a plot), stacking on narrow screens. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--size-5);
+  align-items: start;
+}
+.columns.wide-right {
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+}
+@media (width < 52rem) {
+  .columns,
+  .columns.wide-right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Cards that wrap to fit the screen width, with no media queries. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--size-3);
+}
+
+/* A comfortable reading width for paragraphs of text. */
+.prose {
+  max-inline-size: 70ch;
+}
+
+/* Spacing between stacked sections. */
+.stack > * + * {
+  margin-block-start: var(--size-5);
+}

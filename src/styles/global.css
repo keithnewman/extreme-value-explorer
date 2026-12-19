@@ -1,0 +1,143 @@
+/*
+ * Site-wide styles. Design tokens (sizes, fonts, colours, shadows) come from
+ * Open Props as CSS variables: https://open-props.style
+ * Component-specific styles live in each component's <style> block.
+ */
+
+:root {
+  /* Colour roles used throughout the app */
+  --text: var(--gray-9);
+  --text-muted: var(--gray-7);
+  --surface: #ffffff;
+  --surface-sunken: var(--gray-0);
+  --border: var(--gray-3);
+  --brand: var(--blue-8);
+  --brand-strong: var(--blue-9);
+  --brand-soft: var(--blue-0);
+  --focus: var(--blue-6);
+  --warning-bg: var(--yellow-0);
+  --warning-border: var(--yellow-6);
+  --error-bg: var(--red-0);
+  --error-border: var(--red-7);
+
+  --content-width: 75rem;
+  --radius: var(--radius-2);
+
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-2);
+  line-height: var(--font-lineheight-3);
+  color: var(--text);
+  background: var(--surface-sunken);
+}
+
+h1, h2, h3, li {
+  max-inline-size: none;
+}
+h1, h2, h3 {
+  line-height: var(--font-lineheight-1);
+  color: var(--gray-10);
+  text-wrap: balance;
+}
+h1 { font-size: var(--font-size-6); }
+h2 { font-size: var(--font-size-5); margin-block: var(--size-6) var(--size-3); }
+h3 { font-size: var(--font-size-3); margin-block: var(--size-4) var(--size-2); }
+
+p { max-inline-size: 70ch; }
+
+a { color: var(--brand); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2);
+  min-block-size: 2.75rem; /* comfortable touch target */
+  padding-inline: var(--size-4);
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--brand);
+  font: inherit;
+  font-weight: var(--font-weight-6);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--brand-soft); }
+.button.primary { background: var(--brand); color: white; }
+.button.primary:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Form controls */
+label { font-weight: var(--font-weight-6); }
+select, textarea, input[type='file'] {
+  font: inherit;
+  padding: var(--size-2);
+  border: 1px solid var(--gray-5);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  max-inline-size: 100%;
+}
+select { min-block-size: 2.75rem; }
+input[type='range'] {
+  inline-size: 100%;
+  accent-color: var(--brand);
+  min-block-size: 2.75rem;
+}
+input[type='checkbox'] { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--brand); }
+
+/* Panels: a white box for a group of related content */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3);
+  padding: var(--size-4) var(--size-5);
+  box-shadow: var(--shadow-1);
+}
+.panel > :first-child { margin-block-start: 0; }
+.panel > :last-child { margin-block-end: 0; }
+
+/* Messages */
+.message {
+  padding: var(--size-3) var(--size-4);
+  border-inline-start: 4px solid;
+  border-radius: var(--radius);
+}
+.message.warning { background: var(--warning-bg); border-color: var(--warning-border); }
+.message.error { background: var(--error-bg); border-color: var(--error-border); }
+
+/* Tables of numbers */
+table.numbers {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  inline-size: 100%;
+}
+table.numbers th, table.numbers td {
+  padding: var(--size-1) var(--size-3);
+  border-block-end: 1px solid var(--border);
+  text-align: end;
+}
+table.numbers th { font-weight: var(--font-weight-6); vertical-align: bottom; }
+table.numbers caption { text-align: start; color: var(--text-muted); padding-block-end: var(--size-2); }
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.muted { color: var(--text-muted); }

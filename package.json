@@ -1,0 +1,41 @@
+{
+  "name": "extreme-value-explorer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fixtures": "Rscript --vanilla scripts/make-fixtures.R ../extreme.value"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/d3-array": "^3.2.2",
+    "@types/node": "^26.6.12",
+    "@types/plotly.js": "^3.0.16",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@stdlib/math-base-special-gammaln": "^0.3.1",
+    "@stdlib/math-base-special-trigamma": "^0.3.1",
+    "@stdlib/stats-base-dists-normal-cdf": "^0.3.1",
+    "@stdlib/stats-base-dists-normal-quantile": "^0.3.1",
+    "d3-array": "^3.2.5",
+    "katex": "^0.19.1",
+    "ml-matrix": "^6.15.1",
+    "open-props": "^1.7.23",
+    "plotly.js-cartesian-dist-min": "^4.3.1"
+  },
+  "description": "Learn how statisticians estimate the chance of extreme events, in the browser.",
+  "license": "GPL-3.0-or-later",
+  "author": "Keith Newman"
+}
