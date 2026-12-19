@@ -27,7 +27,15 @@
 
   <label for="{model.id}-r">Plan for an event that happens on average once every</label>
   <div class="slider-row">
-    <input id="{model.id}-r" type="range" min="2" max="1000" step="1" bind:value={r} />
+    <input
+      id="{model.id}-r"
+      type="range"
+      min="2"
+      max="1000"
+      step="1"
+      bind:value={r}
+      aria-valuetext="once every {period} {periods}"
+    />
     <input type="number" min="2" max="100000" step="1" bind:value={r} aria-label="Number of {periods}" />
     <span>{periods}</span>
   </div>
@@ -62,7 +70,8 @@
     {/if}
   {/if}
 
-  <p class="conclusion">
+  <!-- Announced when it changes, so screen reader users hear the answer as they move the slider. -->
+  <p class="conclusion" aria-live="polite">
     {#if isWave}
       So a sea wall would need to be at least {fmt(level, 2)}
       {app.units} high to hold back the highest wave expected once every {period}

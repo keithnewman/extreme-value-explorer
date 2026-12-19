@@ -28,7 +28,15 @@
 
   <label for="{model.id}-x">Choose a {type}</label>
   <div class="slider-row">
-    <input id="{model.id}-x" type="range" {min} {max} {step} bind:value={x} />
+    <input
+      id="{model.id}-x"
+      type="range"
+      {min}
+      {max}
+      {step}
+      bind:value={x}
+      aria-valuetext="{fixed(value, dp)} {app.units}"
+    />
     <input type="number" {min} {max} {step} bind:value={x} aria-label="{app.dataType} in {app.units}" />
     <span>{app.units}</span>
   </div>
@@ -48,7 +56,8 @@
   <Formula display tex={model.probabilityLatex(value)} />
   <div class="answer"><Formula display tex="\Pr(X > {fixed(value, 2)}) = {fixed(p, 4)}" /></div>
   <p class="muted">(to 4 decimal places)</p>
-  <p class="conclusion">That’s {oneIn(p)} in any one {app.timeframe}.</p>
+  <!-- Announced when it changes, so screen reader users hear the answer as they move the slider. -->
+  <p class="conclusion" aria-live="polite">That’s {oneIn(p)} in any one {app.timeframe}.</p>
 </div>
 
 <style>
